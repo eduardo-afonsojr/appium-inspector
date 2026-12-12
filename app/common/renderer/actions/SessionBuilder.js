@@ -835,7 +835,8 @@ export function saveRawDesiredCaps(currentCapsArray, rawDesiredCaps) {
         ...currentCapsObj[name], // overrides id and enabled, if present
         type: typeof value === 'string' ? 'text' : typeof value,
         name,
-        value,
+        // The capability builder edits an object value as JSON text
+        value: typeof value === 'object' ? JSON.stringify(value) : value,
       }));
       dispatch({type: SAVE_RAW_DESIRED_CAPS, caps: newCapsArray});
     } catch (e) {
